@@ -256,12 +256,15 @@
   <div class="ss-sticky">
     <video class="ss-video" data-key="fachada" muted loop playsinline preload="none"
       poster="assets/img/fachada-02.jpg"
+      data-webm="assets/video/story/fachada-dusk.webm"
       data-mp4="assets/video/story/fachada-dusk.mp4"></video>
     <video class="ss-video" data-key="interior" muted loop playsinline preload="none"
       poster="assets/img/fachada-entrada.jpg"
+      data-webm="assets/video/story/interior-push.webm"
       data-mp4="assets/video/story/interior-push.mp4"></video>
     <video class="ss-video" data-key="externa" muted loop playsinline preload="none"
       poster="assets/img/interior-mesas.jpg"
+      data-webm="assets/video/story/area-externa-ambient.webm"
       data-mp4="assets/video/story/area-externa-ambient.mp4"></video>
     <div class="ss-dots">
       <span data-key="fachada"></span>
@@ -488,6 +491,12 @@ for (let i = 0; i < 7; i++) {
     const v = videoByKey[key];
     if (!v || loaded.has(key)) return;
     loaded.add(key);
+    if (v.dataset.webm) {
+      const webm = document.createElement('source');
+      webm.src = v.dataset.webm;
+      webm.type = 'video/webm';
+      v.appendChild(webm);
+    }
     const mp4 = document.createElement('source');
     mp4.src = v.dataset.mp4;
     mp4.type = 'video/mp4';
