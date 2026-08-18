@@ -133,6 +133,46 @@
   .sobre-grid p{color:var(--ink-soft);}
   .sobre-grid .col + .col{padding-top:2px;}
 
+  /* Scrollstory (hero de vídeo em 3 camadas) */
+  .scrollstory{
+    display:grid;border-bottom:1px solid var(--line);
+  }
+  .ss-sticky, .scrollstory-track{grid-area:1/1;}
+  .ss-sticky{
+    position:sticky;top:0;align-self:start;
+    height:100vh;width:100%;overflow:hidden;background:#161a0d;
+  }
+  .ss-video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity 1.1s ease;will-change:opacity;
+  }
+  .ss-video.active{opacity:1;}
+  .ss-sticky::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(15,18,8,0.55) 0%, rgba(15,18,8,0.15) 35%, rgba(15,18,8,0.15) 65%, rgba(15,18,8,0.6) 100%);
+  }
+  .ss-dots{
+    position:absolute;right:24px;top:50%;transform:translateY(-50%);z-index:2;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .ss-dots span{
+    width:7px;height:7px;border-radius:50%;background:rgba(244,242,236,0.35);
+    transition:background .3s ease, transform .3s ease;
+  }
+  .ss-dots span.active{background:var(--gold);transform:scale(1.3);}
+
+  .scrollstory-track{position:relative;z-index:2;}
+  .ss-block{
+    min-height:100vh;display:flex;align-items:center;
+    padding:60px 40px;
+  }
+  .ss-block-inner{max-width:520px;color:#f4f2ec;}
+  .ss-block .eyebrow{color:var(--gold);}
+  .ss-block h2{color:#f4f2ec;font-size:clamp(2rem,4.4vw,2.8rem);margin:14px 0 18px;}
+  .ss-block p{color:rgba(244,242,236,0.85);font-size:1.05rem;max-width:440px;}
+  .ss-block{opacity:0.35;transition:opacity .5s ease;}
+  .ss-block.in-focus{opacity:1;}
+
   /* Cardapio */
   .cardapio-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:48px;}
   .cardapio-head h2{font-size:clamp(2rem,4vw,2.6rem);margin-top:14px;max-width:600px;}
@@ -212,22 +252,49 @@
   </div>
 </header>
 
-<section id="top" class="hero" style="border-bottom:1px solid var(--line);padding:0;">
-  <div class="hero-text reveal">
-    <span class="eyebrow">Monte Alegre do Sul · SP</span>
-    <h1>Restaurante e chopperia na pérola do Circuito das Águas</h1>
-    <p>Cozinha de casa, chopp bem tirado e uma varanda no ritmo da cidade. Aberto todos os dias — almoço nos fins de semana, jantar durante a semana.</p>
-    <div class="hero-actions">
-      <a class="btn solid" href="https://wa.me/5519998517708" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-      <a class="btn ghost" href="#cardapio">Ver o cardápio</a>
+<section id="top" class="scrollstory">
+  <div class="ss-sticky">
+    <video class="ss-video" data-key="fachada" muted loop playsinline preload="none"
+      poster="assets/img/fachada-02.jpg"
+      data-mp4="assets/video/story/fachada-dusk.mp4"></video>
+    <video class="ss-video" data-key="interior" muted loop playsinline preload="none"
+      poster="assets/img/fachada-entrada.jpg"
+      data-mp4="assets/video/story/interior-push.mp4"></video>
+    <video class="ss-video" data-key="externa" muted loop playsinline preload="none"
+      poster="assets/img/interior-mesas.jpg"
+      data-mp4="assets/video/story/area-externa-ambient.mp4"></video>
+    <div class="ss-dots">
+      <span data-key="fachada"></span>
+      <span data-key="interior"></span>
+      <span data-key="externa"></span>
     </div>
   </div>
-  <div class="hero-media">
-    <video id="heroVideo" autoplay muted loop playsinline poster="assets/img/fachada-02.jpg">
-      <source src="assets/video/alameda-entrando-foco.webm" type="video/webm">
-      <source src="assets/video/alameda-entrando-foco.mp4" type="video/mp4">
-    </video>
-    <span class="tag">Fachada · Alameda do Chopp</span>
+  <div class="scrollstory-track">
+    <div class="ss-block" data-key="fachada">
+      <div class="ss-block-inner reveal">
+        <span class="eyebrow">Monte Alegre do Sul · SP</span>
+        <h1 style="font-family:'Fraunces',serif;font-weight:400;color:#f4f2ec;font-size:clamp(2.2rem,4.8vw,3.2rem);line-height:1.1;margin:14px 0 18px;">Restaurante e chopperia na pérola do Circuito das Águas</h1>
+        <p>Cozinha de casa, chopp bem tirado e uma varanda no ritmo da cidade. Aberto todos os dias — almoço nos fins de semana, jantar durante a semana.</p>
+        <div class="hero-actions" style="margin-top:28px;">
+          <a class="btn solid" href="https://wa.me/5519998517708" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+          <a class="btn ghost" href="#cardapio" style="border-color:rgba(244,242,236,0.6);color:#f4f2ec;">Ver o cardápio</a>
+        </div>
+      </div>
+    </div>
+    <div class="ss-block" data-key="interior">
+      <div class="ss-block-inner reveal">
+        <span class="eyebrow">O ambiente</span>
+        <h2>Mesas amplas, atendimento sem pressa</h2>
+        <p>Madeira, luz baixa e espaço para grupo grande. Por dentro, a casa foi pensada para quem quer ficar — sem pressa de liberar a mesa.</p>
+      </div>
+    </div>
+    <div class="ss-block" data-key="externa">
+      <div class="ss-block-inner reveal">
+        <span class="eyebrow">Área externa & eventos</span>
+        <h2>Chopp na calçada, música ao vivo</h2>
+        <p>Mesas na área externa para os dias de movimento e datas com música ao vivo — sempre com o Circuito das Águas como pano de fundo.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -339,10 +406,7 @@ window.addEventListener('scroll', () => {
   header.classList.toggle('scrolled', window.scrollY > 12);
 }, {passive:true});
 
-// parallax: hero video drifts slower than the page, hero text drifts and fades
-const heroVideo = document.getElementById('heroVideo');
-const heroSection = document.querySelector('.hero');
-const heroText = document.querySelector('.hero-text');
+// parallax: agenda video drifts slightly as its section crosses the viewport
 const agendaVideo = document.getElementById('agendaVideo');
 const agendaMedia = document.querySelector('.agenda-media');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -350,17 +414,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let ticking = false;
 function updateParallax(){
   ticking = false;
-  const y = window.scrollY;
-
-  if (heroVideo && heroSection) {
-    const heroHeight = heroSection.offsetHeight || 1;
-    const progress = Math.min(Math.max(y / heroHeight, 0), 1);
-    heroVideo.style.transform = `scale(1.06) translateY(${progress * 60}px)`;
-    if (heroText) {
-      heroText.style.transform = `translateY(${progress * -30}px)`;
-      heroText.style.opacity = String(1 - progress * 0.6);
-    }
-  }
 
   if (agendaVideo && agendaMedia) {
     const rect = agendaMedia.getBoundingClientRect();
@@ -418,6 +471,82 @@ for (let i = 0; i < 7; i++) {
   `;
   weekList.appendChild(row);
 }
+
+// scrollstory: 3-video crossfade hero (lazy-load, play/pause on visibility)
+(function initScrollstory(){
+  const root = document.getElementById('top');
+  if (!root) return;
+
+  const videos = Array.from(root.querySelectorAll('.ss-video'));
+  const blocks = Array.from(root.querySelectorAll('.ss-block'));
+  const dots = Array.from(root.querySelectorAll('.ss-dots span'));
+  const videoByKey = Object.fromEntries(videos.map(v => [v.dataset.key, v]));
+  const dotByKey = Object.fromEntries(dots.map(d => [d.dataset.key, d]));
+  const loaded = new Set();
+
+  function loadVideo(key){
+    const v = videoByKey[key];
+    if (!v || loaded.has(key)) return;
+    loaded.add(key);
+    const mp4 = document.createElement('source');
+    mp4.src = v.dataset.mp4;
+    mp4.type = 'video/mp4';
+    v.appendChild(mp4);
+    v.addEventListener('error', () => {
+      // fallback: no frame ever decodes, so the poster photo stays visible in its place
+      v.removeAttribute('data-mp4');
+    }, {once:true});
+    v.load();
+  }
+
+  function setActive(key){
+    videos.forEach(v => {
+      const isActive = v.dataset.key === key;
+      v.classList.toggle('active', isActive);
+      if (isActive) {
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+    dots.forEach(d => d.classList.toggle('active', d.dataset.key === key));
+    blocks.forEach(b => b.classList.toggle('in-focus', b.dataset.key === key));
+  }
+
+  // lazy-load a video shortly before its block approaches the viewport
+  const preloadIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        loadVideo(entry.target.dataset.key);
+      }
+    });
+  }, {rootMargin: '600px 0px 600px 0px', threshold: 0});
+  blocks.forEach(b => preloadIO.observe(b));
+
+  // crossfade + play/pause based on which block is centered in view
+  const activeIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setActive(entry.target.dataset.key);
+      }
+    });
+  }, {rootMargin: '-45% 0px -45% 0px', threshold: 0});
+  blocks.forEach(b => activeIO.observe(b));
+
+  // pause every video when the whole section leaves the viewport (mobile battery/data)
+  const sectionIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) {
+        videos.forEach(v => v.pause());
+      }
+    });
+  }, {threshold: 0});
+  sectionIO.observe(root);
+
+  // first block starts loaded + active immediately (no scroll needed to see it)
+  loadVideo(blocks[0].dataset.key);
+  setActive(blocks[0].dataset.key);
+})();
 </script>
 
 </body>
