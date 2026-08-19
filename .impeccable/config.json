@@ -20,6 +20,51 @@
         ],
         "createdAt": "2026-08-18T02:18:16.985Z",
         "reason": "user confirmed: fonts match the pre-approved Classical design canvas, not a new choice"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "3.2rem",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-08-19T03:43:42.023Z",
+        "reason": "one-off inline h1 on first scrollstory block, kept distinct from the reused display-story clamp(2rem,4.4vw,2.8rem); documented in DESIGN.md Typography Hierarchy note"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "0.8rem",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-08-19T03:43:42.073Z",
+        "reason": ".menu-card .num numeral marker, single occurrence, not reused elsewhere per document.md guidance to skip one-off tokens"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "2.2rem",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-08-19T03:43:53.798Z",
+        "reason": "same one-off inline h1 clamp as 3.2rem (its other endpoint), first scrollstory block only"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0,0,0,0.5)",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-08-19T04:02:26.800Z",
+        "reason": "text-shadow legibility fix over hero video (critique P2), not a palette color"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0,0,0,0.45)",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-08-19T04:02:26.849Z",
+        "reason": "text-shadow legibility fix over hero video (critique P2), not a palette color"
       }
     ]
   }

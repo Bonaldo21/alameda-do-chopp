@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-19T03:38:25Z",
+  "title": "Design System: Alameda do Chopp",
+  "extensions": {
+    "colorMeta": {
+      "green": { "role": "primary", "displayName": "Verde-Oliva Profundo", "canonical": "#3f4d28", "tonalRamp": ["#12160b", "#1e2513", "#2a341b", "#3f4d28", "#5a6b3c", "#7c8f5c", "#a4b485", "#d5deb9"] },
+      "green-soft": { "role": "primary", "displayName": "Verde-Oliva Suave", "canonical": "#5a6b3c", "tonalRamp": ["#181f10", "#28331b", "#3d4c29", "#5a6b3c", "#788c56", "#9aab7c", "#bfcda6", "#e5ebd6"] },
+      "gold": { "role": "secondary", "displayName": "Dourado Terracota", "canonical": "#b9793e", "tonalRamp": ["#2e1c0c", "#4c2f14", "#744721", "#9a602c", "#b9793e", "#cf9c6c", "#e3c19f", "#f4e4d2"] },
+      "gold-text": { "role": "secondary", "displayName": "Dourado Texto", "canonical": "#96572a", "tonalRamp": ["#241408", "#3b2110", "#5a341a", "#7a4623", "#96572a", "#b87b4f", "#d4a684", "#eed4c0"] },
+      "cream": { "role": "neutral", "displayName": "Creme", "canonical": "#f4f2ec", "tonalRamp": ["#3a382f", "#57544a", "#7a766a", "#a19d8e", "#c7c3b3", "#e2dfd2", "#f4f2ec", "#fbfaf7"] },
+      "panel": { "role": "neutral", "displayName": "Painel", "canonical": "#eae8e0", "tonalRamp": ["#37352d", "#534f44", "#756f60", "#9b9585", "#c1bba9", "#dcd8cc", "#eae8e0", "#f7f6f2"] },
+      "line": { "role": "neutral", "displayName": "Linha Dourada Esmaecida", "canonical": "#c9a870", "tonalRamp": ["#2f2410", "#4d3b1a", "#725a29", "#997d3d", "#c9a870", "#d9c095", "#e8d9bc", "#f5eee0"] },
+      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#2b2a25", "tonalRamp": ["#0c0c0a", "#151513", "#211f1b", "#2b2a25", "#4a4840", "#6c6960", "#948f83", "#c4c0b5"] },
+      "ink-soft": { "role": "neutral", "displayName": "Tinta Suave", "canonical": "#5c5a51", "tonalRamp": ["#181714", "#282621", "#3c3a33", "#5c5a51", "#7c796d", "#9d9a8c", "#c2beb0", "#e5e3da"] },
+      "white": { "role": "neutral", "displayName": "Branco", "canonical": "#ffffff", "tonalRamp": ["#3a3a3a", "#5c5c5c", "#7f7f7f", "#a3a3a3", "#c6c6c6", "#e0e0e0", "#f5f5f5", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display-hero": { "displayName": "Display Hero (Fraunces)", "purpose": "h1 do hero estático original." },
+      "display-story": { "displayName": "Display Story (Fraunces)", "purpose": "Títulos dentro dos blocos do scrollstory de vídeo." },
+      "display-section": { "displayName": "Display Section (Fraunces)", "purpose": "h2 de cada seção da página." },
+      "title": { "displayName": "Título (Fraunces)", "purpose": "Título dos cards do cardápio." },
+      "title-sm": { "displayName": "Título Pequeno (Fraunces)", "purpose": "Dia da semana e horário na Agenda." },
+      "body": { "displayName": "Corpo (Inter)", "purpose": "Parágrafos descritivos padrão." },
+      "body-lg": { "displayName": "Corpo Grande (Inter)", "purpose": "Parágrafo do hero, texto do scrollstory, valor de contato." },
+      "body-sm": { "displayName": "Corpo Pequeno (Inter)", "purpose": "Descrição dos cards do cardápio." },
+      "button": { "displayName": "Botão (Inter)", "purpose": "Rótulo de todos os .btn." },
+      "label": { "displayName": "Label/Eyebrow (Inter)", "purpose": "Eyebrows de seção, tag sobre vídeo do hero." },
+      "caption": { "displayName": "Legenda (Inter)", "purpose": "Labels de endereço/telefone na Visita." },
+      "label-sm": { "displayName": "Label Pequeno (Inter)", "purpose": "Marcador HOJE na Agenda." }
+    },
+    "shadows": [
+      { "name": "header-scrolled", "value": "0 4px 20px rgba(0,0,0,0.05)", "purpose": "Única sombra do sistema; aparece no header fixo após 12px de scroll." }
+    ],
+    "motion": [
+      { "name": "ease-hover", "value": "all .25s ease", "purpose": "Transição padrão de hover em botões e links." },
+      { "name": "ease-reveal", "value": "opacity .8s ease, transform .8s ease", "purpose": "Fade-in + translateY(28px→0) ao entrar no viewport, via IntersectionObserver." },
+      { "name": "ease-crossfade", "value": "opacity 1.1s ease", "purpose": "Crossfade entre os 4 vídeos do hero scrollstory." },
+      { "name": "ease-mobile-menu", "value": "grid-template-rows .3s ease", "purpose": "Expansão do menu mobile via grid-template-rows (0fr → 1fr), evita layout thrash de max-height." }
+    ],
+    "breakpoints": [
+      { "name": "menu-collapse", "value": "900px" },
+      { "name": "menu-grid-2col", "value": "700px" },
+      { "name": "menu-grid-4col", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Solid)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA de conversão principal — sempre aponta para o WhatsApp real.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">Pedir no WhatsApp</a>",
+      "css": ".ds-btn-solid { display: inline-block; padding: 12px 24px; font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 0.03em; border: 1px solid #3f4d28; border-radius: 2px; background: #3f4d28; color: #fff; text-decoration: none; white-space: nowrap; transition: all 0.25s ease; } .ds-btn-solid:hover { background: #5a6b3c; border-color: #5a6b3c; transform: translateY(-2px); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Botão secundário de baixa ênfase, borda e texto dourados.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Ver o cardápio</a>",
+      "css": ".ds-btn-outline { display: inline-block; padding: 12px 24px; font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 0.03em; border: 1px solid #b9793e; border-radius: 2px; background: transparent; color: #b9793e; text-decoration: none; white-space: nowrap; transition: all 0.25s ease; } .ds-btn-outline:hover { background: #b9793e; color: #fff; transform: translateY(-2px); }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Link de navegação do header, sublinhado dourado cresce da esquerda no hover.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\">Cardápio</a>",
+      "css": ".ds-nav-link { font-family: 'Inter', sans-serif; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5c5a51; position: relative; padding-bottom: 4px; text-decoration: none; transition: color 0.25s ease; } .ds-nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: #b9793e; transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; } .ds-nav-link:hover { color: #2b2a25; } .ds-nav-link:hover::after, .ds-nav-link:focus-visible::after { transform: scaleX(1); }"
+    },
+    {
+      "name": "Menu Card",
+      "kind": "card",
+      "refersTo": "menu-card",
+      "description": "Card de item do cardápio, numerado, borda direita/inferior formando grid contínuo.",
+      "html": "<div class=\"ds-menu-card\"><span class=\"ds-menu-card-num\">01</span><h3>Chopp</h3><p>Torneiras sempre geladas, servidas em caneca ou tulipa.</p></div>",
+      "css": ".ds-menu-card { padding: 34px 30px; border-right: 1px solid #c9a870; border-bottom: 1px solid #c9a870; transition: background 0.3s ease, transform 0.3s ease; font-family: 'Inter', sans-serif; } .ds-menu-card:hover { background: #eae8e0; transform: translateY(-4px); } .ds-menu-card-num { color: #b9793e; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 14px; display: block; } .ds-menu-card h3 { font-family: 'Fraunces', serif; font-weight: 400; color: #3f4d28; font-size: 1.35rem; margin: 0 0 10px; } .ds-menu-card p { color: #5c5a51; font-size: 0.94rem; margin: 0; }"
+    },
+    {
+      "name": "Week Row",
+      "kind": "custom",
+      "refersTo": "week-row",
+      "description": "Linha da agenda semanal: data, dia (Fraunces) e horário, com marcador 'hoje'.",
+      "html": "<div class=\"ds-week-row\"><span class=\"ds-week-date\">18/08</span><span class=\"ds-week-day\">Terça-feira<span class=\"ds-week-note\">Hoje</span></span><span class=\"ds-week-time\">17:00</span></div>",
+      "css": ".ds-week-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #c9a870; transition: transform 0.25s ease; font-family: 'Inter', sans-serif; } .ds-week-row:hover { transform: translateX(8px); } .ds-week-date { font-size: 0.78rem; color: #5c5a51; width: 52px; flex-shrink: 0; } .ds-week-day { font-family: 'Fraunces', serif; font-size: 1.2rem; flex: 1; color: #2b2a25; } .ds-week-note { display: block; font-size: 0.68rem; letter-spacing: 0.08em; color: #b9793e; text-transform: uppercase; margin-top: 4px; } .ds-week-time { font-family: 'Fraunces', serif; font-size: 1.2rem; color: #2b2a25; }"
+    },
+    {
+      "name": "Mobile Menu Toggle",
+      "kind": "nav",
+      "refersTo": "menu-toggle",
+      "description": "Botão hambúrguer de 3 barras que vira X; abaixo de 900px substitui a nav e o CTA do header.",
+      "html": "<button class=\"ds-menu-toggle\" aria-expanded=\"false\" aria-label=\"Abrir menu\"><span></span><span></span><span></span></button>",
+      "css": ".ds-menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; padding: 0; background: none; border: none; cursor: pointer; } .ds-menu-toggle span { display: block; width: 100%; height: 1.5px; background: #2b2a25; transition: transform 0.25s ease, opacity 0.25s ease; } .ds-menu-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); } .ds-menu-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; } .ds-menu-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Casa na Alameda",
+    "overview": "O site existe para fazer alguém sentir que está prestes a entrar numa casa de verdade, não a navegar o cardápio de uma rede. Cada decisão visual empurra nessa direção: a fachada iluminada à noite, a varanda com mesas, o verde-oliva de vegetação real em vez de um verde-marca abstrato. É um design de vizinhança — quieto, específico, sem pressa — que confia no conteúdo real (fotos e vídeos da própria casa) para carregar a identidade, em vez de ilustração ou iconografia genérica.\n\nA paleta e a tipografia foram herdadas de um design \"Classical\" já aprovado antes deste código existir; esta captura documenta e preserva essa identidade, não a reinventa. O sistema é deliberadamente plano — linhas finas douradas separam seções em vez de sombras, cantos ficam quase retos, e o único \"efeito\" de destaque é o crossfade de vídeo do hero. Nada aqui deve parecer app de delivery, franquia ou painel corporativo.",
+    "keyCharacteristics": [
+      "Paleta terrosa (verde-oliva + dourado sobre creme), sem cinzas neutros de UI genérica",
+      "Serifada (Fraunces) para toda voz de marca; sem-serifa (Inter) para leitura corrida",
+      "Plano por padrão: linhas finas de 1px fazem o trabalho que sombras fariam em outro sistema",
+      "Cantos quase retos (2px) em botões, cards e frames de mídia — nunca border-radius alto",
+      "Fotos e vídeos reais da casa carregam a identidade; não há ilustração, ícone decorativo ou emoji"
+    ],
+    "rules": [
+      { "name": "The No-Shadow Rule", "body": "Profundidade nunca vem de box-shadow em conteúdo — vem de linha (--line) ou de um tom de fundo levemente diferente (--panel). A única sombra do sistema inteiro é a do header fixo ao rolar.", "section": "colors" },
+      { "name": "The Serif-Speaks Rule", "body": "Fraunces só aparece onde a marca está 'falando' (headlines, o dia de hoje, o nome da casa). Qualquer texto funcional/utilitário fica em Inter.", "section": "typography" },
+      { "name": "The Line-Not-Lift Rule", "body": "Onde outro sistema usaria elevação para separar conteúdo, este usa uma linha dourada de 1px. Nunca adicionar box-shadow a um card, botão ou frame de mídia.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar sempre fotos e vídeos reais da casa como portador de identidade — nunca ilustração, ícone decorativo ou emoji.",
+      "Do manter separação de seção via linha --line de 1px, nunca sombra.",
+      "Do manter border-radius em 2px ou reto; o único elemento circular do sistema são os .ss-dots.",
+      "Do reservar Fraunces para onde a marca 'fala' (títulos, dia de hoje) e Inter para tudo funcional.",
+      "Do manter o dourado (--gold) raro — eyebrow, sublinhado, um acento por componente, nunca como fundo grande."
+    ],
+    "donts": [
+      "Don't adicionar box-shadow a cards, botões ou frames de mídia.",
+      "Don't usar gradiente decorativo, ícone de app de delivery ou qualquer visual que lembre franquia/corporativo — é a anti-referência confirmada do projeto.",
+      "Don't aumentar border-radius além de 2px em qualquer componente novo.",
+      "Don't introduzir uma segunda cor de acento além do dourado; o sistema é intencionalmente monocromático em acento."
+    ]
+  }
+}

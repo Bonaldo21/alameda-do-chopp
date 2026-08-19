@@ -16,6 +16,7 @@
     --green:#3f4d28;
     --green-soft:#5a6b3c;
     --gold:#b9793e;
+    --gold-text:#96572a;
     --ink:#2b2a25;
     --ink-soft:#5c5a51;
   }
@@ -31,7 +32,7 @@
   a{color:inherit;text-decoration:none;}
   .eyebrow{
     font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;
-    color:var(--gold);font-weight:600;
+    color:var(--gold-text);font-weight:600;
   }
   .wrap{max-width:1240px;margin:0 auto;padding:0 40px;}
   img{max-width:100%;display:block;}
@@ -74,7 +75,7 @@
   nav a:hover::after{transform:scaleX(1);}
   .btn{
     display:inline-block;padding:12px 24px;font-size:0.85rem;letter-spacing:0.03em;
-    border:1px solid var(--gold);border-radius:2px;color:var(--gold);
+    border:1px solid var(--gold);border-radius:2px;color:var(--gold-text);
     transition:all .25s ease;white-space:nowrap;
   }
   .btn:hover{background:var(--gold);color:#fff;transform:translateY(-2px);}
@@ -88,11 +89,11 @@
   @media(min-width:900px){.nav-links{display:flex;}}
 
   .menu-toggle{
-    display:flex;flex-direction:column;justify-content:center;gap:5px;
-    width:36px;height:36px;padding:0;background:none;border:none;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+    width:44px;height:44px;padding:0;background:none;border:none;cursor:pointer;
   }
   @media(min-width:900px){.menu-toggle{display:none;}}
-  .menu-toggle span{display:block;width:100%;height:1.5px;background:var(--ink);transition:transform .25s ease, opacity .25s ease;}
+  .menu-toggle span{display:block;width:22px;height:1.5px;background:var(--ink);transition:transform .25s ease, opacity .25s ease;}
   .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
   .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
   .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
@@ -118,6 +119,7 @@
   .reveal-delay-1{transition-delay:.1s;}
   .reveal-delay-2{transition-delay:.2s;}
   .reveal-delay-3{transition-delay:.3s;}
+  .reveal-instant{transition:none;}
 
   /* Hero */
   .hero{
@@ -175,7 +177,9 @@
   .ss-video.active{opacity:1;}
   .ss-sticky::after{
     content:"";position:absolute;inset:0;z-index:1;
-    background:linear-gradient(180deg, rgba(15,18,8,0.55) 0%, rgba(15,18,8,0.15) 35%, rgba(15,18,8,0.15) 65%, rgba(15,18,8,0.6) 100%);
+    background:
+      linear-gradient(180deg, rgba(15,18,8,0.55) 0%, rgba(15,18,8,0.32) 35%, rgba(15,18,8,0.32) 65%, rgba(15,18,8,0.6) 100%),
+      linear-gradient(90deg, rgba(15,18,8,0.4) 0%, rgba(15,18,8,0.15) 45%, rgba(15,18,8,0) 75%);
   }
   .ss-dots{
     position:absolute;right:24px;top:50%;transform:translateY(-50%);z-index:2;
@@ -193,9 +197,9 @@
     padding:60px 40px;
   }
   .ss-block-inner{max-width:520px;color:#f4f2ec;}
-  .ss-block .eyebrow{color:var(--gold);}
-  .ss-block h2{color:#f4f2ec;font-size:clamp(2rem,4.4vw,2.8rem);margin:14px 0 18px;}
-  .ss-block p{color:rgba(244,242,236,0.85);font-size:1.05rem;max-width:440px;}
+  .ss-block .eyebrow{color:var(--gold);text-shadow:0 1px 8px rgba(0,0,0,0.5);}
+  .ss-block h1,.ss-block h2{color:#f4f2ec;font-size:clamp(2rem,4.4vw,2.8rem);margin:14px 0 18px;text-shadow:0 2px 16px rgba(0,0,0,0.5);}
+  .ss-block p{color:rgba(244,242,236,0.92);font-size:1.05rem;max-width:440px;text-shadow:0 1px 10px rgba(0,0,0,0.45);}
   .ss-block{opacity:0.35;transition:opacity .5s ease;}
   .ss-block.in-focus{opacity:1;}
 
@@ -211,7 +215,7 @@
   }
   .menu-grid .menu-card:last-child{border-right:1px solid var(--line);}
   .menu-card:hover{background:var(--panel);transform:translateY(-4px);}
-  .menu-card .num{color:var(--gold);font-size:0.8rem;letter-spacing:0.1em;margin-bottom:14px;display:block;}
+  .menu-card .num{color:var(--gold-text);font-size:0.8rem;letter-spacing:0.1em;margin-bottom:14px;display:block;}
   .menu-card h3{font-size:1.35rem;margin-bottom:10px;}
   .menu-card p{color:var(--ink-soft);font-size:0.94rem;}
 
@@ -234,7 +238,7 @@
   .week-row:hover{transform:translateX(8px);}
   .week-row .date{font-size:0.78rem;color:var(--ink-soft);width:52px;flex-shrink:0;}
   .week-row .day{font-family:'Fraunces',serif;font-size:1.2rem;flex:1;}
-  .week-row .note{display:block;font-size:0.68rem;letter-spacing:0.08em;color:var(--gold);text-transform:uppercase;margin-top:4px;}
+  .week-row .note{display:block;font-size:0.68rem;letter-spacing:0.08em;color:var(--gold-text);text-transform:uppercase;margin-top:4px;}
   .week-row .time{font-family:'Fraunces',serif;font-size:1.2rem;}
   .week-row.today{color:var(--green);}
   .week-row.today .day{font-weight:500;}
@@ -255,7 +259,7 @@
   .footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
   .footer-links{display:flex;gap:26px;}
   .footer-links a{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);}
-  .footer-links a:hover{color:var(--gold);}
+  .footer-links a:hover{color:var(--gold-text);}
   .footer-bottom{margin-top:34px;color:var(--ink-soft);font-size:0.82rem;}
 
   ::selection{background:var(--gold);color:#fff;}
@@ -292,30 +296,37 @@
 
 <section id="top" class="scrollstory">
   <div class="ss-sticky">
-    <video class="ss-video" data-key="interior" muted loop playsinline preload="none"
+    <video class="ss-video" data-key="interior" muted loop playsinline preload="none" aria-hidden="true"
       poster="assets/img/poster-interior-bar.jpg"
       data-webm="assets/video/story/interior-bar.webm"
       data-mp4="assets/video/story/interior-bar.mp4"></video>
-    <video class="ss-video" data-key="externa" muted loop playsinline preload="none"
+    <video class="ss-video" data-key="externa" muted loop playsinline preload="none" aria-hidden="true"
       poster="assets/img/poster-area-externa-mesas.jpg"
       data-webm="assets/video/story/area-externa-mesas.webm"
       data-mp4="assets/video/story/area-externa-mesas.mp4"></video>
-    <video class="ss-video" data-key="fachada" muted loop playsinline preload="none"
+    <video class="ss-video" data-key="fachada" muted loop playsinline preload="none" aria-hidden="true"
       poster="assets/img/poster-fachada-vidro-noite.jpg"
       data-webm="assets/video/story/fachada-vidro-noite.webm"
       data-mp4="assets/video/story/fachada-vidro-noite.mp4"></video>
-    <video class="ss-video" data-key="cidade" muted loop playsinline preload="none"
+    <video class="ss-video" data-key="cidade" muted loop playsinline preload="none" aria-hidden="true"
       poster="assets/img/poster-praca-cidade.jpg"
       data-webm="assets/video/story/praca-cidade.webm"
       data-mp4="assets/video/story/praca-cidade.mp4"></video>
     <div class="ss-dots">
-      <span data-key="interior"></span>
       <span data-key="externa"></span>
+      <span data-key="interior"></span>
       <span data-key="fachada"></span>
       <span data-key="cidade"></span>
     </div>
   </div>
   <div class="scrollstory-track">
+    <div class="ss-block" data-key="externa">
+      <div class="ss-block-inner reveal">
+        <span class="eyebrow">Área externa & eventos</span>
+        <h2>Chopp na calçada, música ao vivo</h2>
+        <p>Mesas na área externa para os dias de movimento e datas com música ao vivo — sempre com o Circuito das Águas como pano de fundo.</p>
+      </div>
+    </div>
     <div class="ss-block" data-key="interior">
       <div class="ss-block-inner reveal">
         <span class="eyebrow">Monte Alegre do Sul · SP</span>
@@ -325,13 +336,6 @@
           <a class="btn solid" href="https://wa.me/5519998517708" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
           <a class="btn ghost" href="#cardapio" style="border-color:rgba(244,242,236,0.6);color:#f4f2ec;">Ver o cardápio</a>
         </div>
-      </div>
-    </div>
-    <div class="ss-block" data-key="externa">
-      <div class="ss-block-inner reveal">
-        <span class="eyebrow">Área externa & eventos</span>
-        <h2>Chopp na calçada, música ao vivo</h2>
-        <p>Mesas na área externa para os dias de movimento e datas com música ao vivo — sempre com o Circuito das Águas como pano de fundo.</p>
       </div>
     </div>
     <div class="ss-block" data-key="fachada">
@@ -407,7 +411,7 @@
       <h2>Semana na Alameda</h2>
       <p>Horário de abertura por dia. Datas especiais e feriados aparecem marcados.</p>
       <div class="agenda-media">
-        <video id="agendaVideo" autoplay muted loop playsinline poster="assets/img/fachada-entrada.jpg">
+        <video id="agendaVideo" autoplay muted loop playsinline aria-hidden="true" poster="assets/img/fachada-entrada.jpg">
           <source src="assets/video/alameda-fachada-entrada.webm" type="video/webm">
           <source src="assets/video/alameda-fachada-entrada.mp4" type="video/mp4">
         </video>
@@ -432,7 +436,7 @@
       </div>
     </div>
     <div class="map-frame reveal reveal-delay-1">
-      <iframe loading="lazy" src="https://www.google.com/maps?q=R.+Cap.+Jos%C3%A9+In%C3%A1cio,+287,+Monte+Alegre+do+Sul+-+SP,+13820-000&output=embed"></iframe>
+      <iframe loading="lazy" title="Mapa: R. Cap. José Inácio, 287, Monte Alegre do Sul - SP" src="https://www.google.com/maps?q=R.+Cap.+Jos%C3%A9+In%C3%A1cio,+287,+Monte+Alegre+do+Sul+-+SP,+13820-000&output=embed"></iframe>
     </div>
   </div>
 </section>
@@ -465,10 +469,12 @@ const mobileMenu = document.getElementById('mobileMenu');
 menuToggle.addEventListener('click', () => {
   const isOpen = mobileMenu.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
 });
 mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   mobileMenu.classList.remove('open');
   menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Abrir menu');
 }));
 
 // in-page anchor navigation: native fragment scrolling doesn't reach targets
@@ -485,6 +491,17 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     const top = id === 'top'
       ? 0
       : target.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+    // reveal-on-scroll elements inside the jump target would otherwise still
+    // be waiting on their IntersectionObserver trigger, so the destination
+    // looks blank/ghosted for a beat right after the click; show them instantly.
+    target.querySelectorAll('.reveal').forEach(el => {
+      el.classList.add('in', 'reveal-instant');
+      io.unobserve(el);
+    });
+    if (target.matches && target.matches('.reveal')) {
+      target.classList.add('in', 'reveal-instant');
+      io.unobserve(target);
+    }
     window.scrollTo({top, behavior: 'instant'});
     history.pushState(null, '', `#${id}`);
   });
