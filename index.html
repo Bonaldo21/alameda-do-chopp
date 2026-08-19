@@ -20,13 +20,12 @@
     --ink-soft:#5c5a51;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
   body{
     font-family:'Inter',sans-serif;
     background:var(--cream);
     color:var(--ink);
     line-height:1.6;
-    overflow-x:hidden;
   }
   h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;color:var(--green);}
   a{color:inherit;text-decoration:none;}
@@ -87,6 +86,31 @@
   @media(min-width:900px){.nav-cta{display:inline-block;}}
   .nav-links{display:none;}
   @media(min-width:900px){.nav-links{display:flex;}}
+
+  .menu-toggle{
+    display:flex;flex-direction:column;justify-content:center;gap:5px;
+    width:36px;height:36px;padding:0;background:none;border:none;cursor:pointer;
+  }
+  @media(min-width:900px){.menu-toggle{display:none;}}
+  .menu-toggle span{display:block;width:100%;height:1.5px;background:var(--ink);transition:transform .25s ease, opacity .25s ease;}
+  .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:grid;grid-template-rows:0fr;
+    border-top:1px solid transparent;transition:grid-template-rows .3s ease, border-color .3s ease;
+  }
+  @media(min-width:900px){.mobile-menu{display:none;}}
+  .mobile-menu.open{grid-template-rows:1fr;border-color:var(--line);}
+  .mobile-menu-inner{
+    overflow:hidden;display:flex;flex-direction:column;align-items:stretch;
+  }
+  .mobile-menu a{
+    padding:14px 40px;font-size:0.85rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .mobile-menu a:hover{color:var(--ink);}
+  .mobile-menu .btn{margin:8px 40px 20px;text-align:center;}
 
   /* reveal animation */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
@@ -251,6 +275,18 @@
       <a href="#visita">Visita</a>
     </nav>
     <a class="btn solid nav-cta" href="https://wa.me/5519998517708" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <a href="#sobre">Sobre</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#visita">Visita</a>
+      <a class="btn solid" href="https://wa.me/5519998517708" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    </div>
   </div>
 </header>
 
@@ -423,10 +459,42 @@ window.addEventListener('scroll', () => {
   header.classList.toggle('scrolled', window.scrollY > 12);
 }, {passive:true});
 
+// mobile menu toggle
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+menuToggle.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}));
+
+// in-page anchor navigation: native fragment scrolling doesn't reach targets
+// placed after the sticky scrollstory grid, and CSS scroll-behavior:smooth
+// stalls when the scroll starts inside that sticky region (its video-crossfade
+// IntersectionObservers fire mid-scroll and cancel the animation), so this
+// jumps there directly instead of relying on either.
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const id = link.getAttribute('href').slice(1);
+    const target = id ? document.getElementById(id) : document.body;
+    if (!target) return;
+    e.preventDefault();
+    const top = id === 'top'
+      ? 0
+      : target.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+    window.scrollTo({top, behavior: 'instant'});
+    history.pushState(null, '', `#${id}`);
+  });
+});
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // parallax: agenda video drifts slightly as its section crosses the viewport
 const agendaVideo = document.getElementById('agendaVideo');
 const agendaMedia = document.querySelector('.agenda-media');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let ticking = false;
 function updateParallax(){
