@@ -175,6 +175,7 @@
     opacity:0;transition:opacity 1.1s ease;will-change:opacity;
   }
   .ss-video.active{opacity:1;}
+  img.ss-video{object-position:center 22%;}
   .ss-sticky::after{
     content:"";position:absolute;inset:0;z-index:1;
     background:
@@ -296,6 +297,7 @@
 
 <section id="top" class="scrollstory">
   <div class="ss-sticky">
+    <img class="ss-video" data-key="capa" src="assets/img/fachada-02.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
     <video class="ss-video" data-key="interior" muted loop playsinline preload="none" aria-hidden="true"
       poster="assets/img/poster-interior-bar.jpg"
       data-webm="assets/video/story/interior-bar.webm"
@@ -313,6 +315,7 @@
       data-webm="assets/video/story/praca-cidade.webm"
       data-mp4="assets/video/story/praca-cidade.mp4"></video>
     <div class="ss-dots">
+      <span data-key="capa"></span>
       <span data-key="externa"></span>
       <span data-key="interior"></span>
       <span data-key="fachada"></span>
@@ -320,6 +323,17 @@
     </div>
   </div>
   <div class="scrollstory-track">
+    <div class="ss-block" data-key="capa">
+      <div class="ss-block-inner reveal">
+        <span class="eyebrow">Monte Alegre do Sul · SP</span>
+        <h1 style="font-family:'Fraunces',serif;font-weight:400;color:#f4f2ec;font-size:clamp(2.2rem,4.8vw,3.2rem);line-height:1.1;margin:14px 0 18px;">Restaurante e chopperia na pérola do Circuito das Águas</h1>
+        <p>Cozinha de casa, chopp bem tirado e uma varanda no ritmo da cidade. Aberto todos os dias — almoço nos fins de semana, jantar durante a semana.</p>
+        <div class="hero-actions" style="margin-top:28px;">
+          <a class="btn solid" href="https://wa.me/5519998517708" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+          <a class="btn ghost" href="#cardapio" style="border-color:rgba(244,242,236,0.6);color:#f4f2ec;">Ver o cardápio</a>
+        </div>
+      </div>
+    </div>
     <div class="ss-block" data-key="externa">
       <div class="ss-block-inner reveal">
         <span class="eyebrow">Área externa & eventos</span>
@@ -329,13 +343,9 @@
     </div>
     <div class="ss-block" data-key="interior">
       <div class="ss-block-inner reveal">
-        <span class="eyebrow">Monte Alegre do Sul · SP</span>
-        <h1 style="font-family:'Fraunces',serif;font-weight:400;color:#f4f2ec;font-size:clamp(2.2rem,4.8vw,3.2rem);line-height:1.1;margin:14px 0 18px;">Restaurante e chopperia na pérola do Circuito das Águas</h1>
-        <p>Cozinha de casa, chopp bem tirado e uma varanda no ritmo da cidade. Aberto todos os dias — almoço nos fins de semana, jantar durante a semana.</p>
-        <div class="hero-actions" style="margin-top:28px;">
-          <a class="btn solid" href="https://wa.me/5519998517708" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-          <a class="btn ghost" href="#cardapio" style="border-color:rgba(244,242,236,0.6);color:#f4f2ec;">Ver o cardápio</a>
-        </div>
+        <span class="eyebrow">Por dentro</span>
+        <h2>Mesa posta, luz baixa, sem pressa</h2>
+        <p>Plantas, madeira e cerveja na temperatura certa — o cantinho pra ficar até tarde quando o assunto rende.</p>
       </div>
     </div>
     <div class="ss-block" data-key="fachada">
@@ -588,7 +598,7 @@ for (let i = 0; i < 7; i++) {
 
   function loadVideo(key){
     const v = videoByKey[key];
-    if (!v || loaded.has(key)) return;
+    if (!v || loaded.has(key) || v.tagName !== 'VIDEO') return;
     loaded.add(key);
     if (v.dataset.webm) {
       const webm = document.createElement('source');
@@ -611,6 +621,7 @@ for (let i = 0; i < 7; i++) {
     videos.forEach(v => {
       const isActive = v.dataset.key === key;
       v.classList.toggle('active', isActive);
+      if (v.tagName !== 'VIDEO') return;
       if (isActive) {
         v.play().catch(() => {});
       } else {

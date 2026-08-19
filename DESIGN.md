@@ -149,7 +149,7 @@ Paleta terrosa e acolhedora: verde-oliva profundo ancora títulos e o CTA princi
 
 ### Hierarchy
 - **Display Hero** (peso 400, `clamp(2.4rem, 5.4vw, 3.6rem)`, altura de linha 1.08): `h1` do hero estático original ("Restaurante e chopperia na pérola...").
-- **Display Story** (peso 400, `clamp(2rem, 4.4vw, 2.8rem)`, altura de linha 1.1): títulos dentro de 3 dos 4 blocos do scrollstory de vídeo (o primeiro bloco usa um h1 inline one-off, `clamp(2.2rem,4.8vw,3.2rem)`, para bater com o antigo hero estático).
+- **Display Story** (peso 400, `clamp(2rem, 4.4vw, 2.8rem)`, altura de linha 1.1): títulos dentro de 4 dos 5 blocos do scrollstory (externa/interior/fachada/cidade). O painel "capa" usa um h1 inline one-off, `clamp(2.2rem,4.8vw,3.2rem)`, por carregar o headline principal do site.
 - **Display Section** (peso 400, `clamp(2rem, 4vw, 2.6rem)`): `h2` de cada seção — "Uma alameda, uma mesa grande", "O que sai da cozinha e das torneiras", "Semana na Alameda", "Onde estamos".
 - **Título** (Fraunces 400, 1.35rem): título dos cards do cardápio (`.menu-card h3`).
 - **Título Pequeno** (Fraunces 400, 1.2rem): dia da semana e horário na Agenda (`.week-row .day`/`.time`).
@@ -178,7 +178,7 @@ Grids internos são de duas ou três colunas, sempre 1 coluna abaixo de 900px:
 
 O header é `position: sticky` e encolhe (`scale(0.88)`) ao rolar, com fundo semi-transparente e `backdrop-filter: blur(8px)`. Abaixo de 900px, nav e CTA do header colapsam num menu hambúrguer (`.menu-toggle` + `.mobile-menu`) que expande via `grid-template-rows: 0fr → 1fr`, não `max-height` (evita layout thrash).
 
-O hero é um "scrollstory": uma seção de 4×100vh onde um vídeo `position:sticky` faz crossfade entre quatro clipes conforme o texto correspondente entra em foco (`IntersectionObserver` com `rootMargin: -45%`).
+O hero é um "scrollstory": uma seção de 5×100vh onde uma camada `position:sticky` faz crossfade entre cinco mídias conforme o texto correspondente entra em foco (`IntersectionObserver` com `rootMargin: -45%`). A primeira camada (painel "capa") é uma foto estática (`fachada-02.jpg`, a fachada iluminada com a logo à mostra) — escolhida por carregar instantaneamente e sem o desfoque de vídeo comprimido; carrega o H1 e os dois CTAs principais. As quatro seguintes são vídeo. O JS trata as duas mídias de forma unificada (`.ss-video` como classe, não seletor de tag), com guardas de tipo (`v.tagName !== 'VIDEO'`) pra não chamar `.play()`/`.load()` na imagem.
 
 ## Elevation & Depth
 
